@@ -549,9 +549,9 @@ namespace T75Mate
 			_window = new HotkeyWindow();
 			_window.Register(_config.Hotkeys, (HotkeySpec hk) =>
 			{
-				if (KeyboardGated || !T75FeaturesEnabled)
+				if (KeyboardGated || !KbProfiles.Current.HotkeysEnabled)
 				{
-					Log("hotkey gated (no T75 keyboard / non-T75 profile) " + hk.Id);
+					Log("hotkey gated (no keyboard / profile has no hotkeys) " + hk.Id);
 				}
 				else
 				{
@@ -1119,7 +1119,7 @@ namespace T75Mate
 
 		internal static bool RunHotkeyByVk(uint vk)
 		{
-			if (KeyboardGated || !T75FeaturesEnabled)
+			if (KeyboardGated || !KbProfiles.Current.HotkeysEnabled)
 			{
 				return false;
 			}
@@ -1606,7 +1606,7 @@ namespace T75Mate
 			_window.UnregisterAll();
 			_window.Register(_config.Hotkeys, (HotkeySpec hk) =>
 			{
-				if (!KeyboardGated && T75FeaturesEnabled)
+				if (!KeyboardGated && KbProfiles.Current.HotkeysEnabled)
 				{
 					HideOsd();
 					_runner.Run(hk);

@@ -221,7 +221,7 @@ namespace T75Mate
 				if (flag6 || flag7)
 				{
 					uint vkCode3 = ((KBDLLHOOKSTRUCT)Marshal.PtrToStructure(lParam, typeof(KBDLLHOOKSTRUCT))).vkCode;
-					if (TrayContext.RawHotkeyVks.Contains(vkCode3) && TrayContext.T75FeaturesEnabled && !TrayContext.KeyboardGated && !TrayContext.LearnAi && vkCode3 != (uint)TrayContext.AiVk)
+					if (TrayContext.RawHotkeyVks.Contains(vkCode3) && KbProfiles.Current.HotkeysEnabled && !TrayContext.KeyboardGated && !TrayContext.LearnAi && vkCode3 != (uint)TrayContext.AiVk)
 					{
 						if (flag6 && !TrayContext.RawKeySeen(vkCode3))
 						{

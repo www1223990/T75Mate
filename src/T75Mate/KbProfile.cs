@@ -15,6 +15,8 @@ namespace T75Mate
 
 		public bool FullFeatures;
 
+		public bool HotkeysEnabled;
+
 		public List<OsdItem> FnItems;
 
 		public bool Matches(string path)
@@ -117,6 +119,7 @@ namespace T75Mate
 			p.Tokens = new string[1] { "vid_1a2c" };
 			p.Rows = KbLayout.Rows;
 			p.FullFeatures = true;
+			p.HotkeysEnabled = true;
 			p.FnItems = null;
 			return p;
 		}
@@ -140,6 +143,7 @@ namespace T75Mate
 			p.Tokens = new string[1] { "vid_3837&pid_3024" };
 			p.Rows = KbLayout.RowsAce68V2;
 			p.FullFeatures = false;
+			p.HotkeysEnabled = false;
 			List<OsdItem> list = new List<OsdItem>();
 			Fn(list, "Fn+1", "F1", 49u);
 			Fn(list, "Fn+2", "F2", 50u);
@@ -188,6 +192,7 @@ namespace T75Mate
 			p.Tokens = new string[1] { "vid_1ca2&pid_1902" };
 			p.Rows = KbLayout.RowsWin60HEPro;
 			p.FullFeatures = false;
+			p.HotkeysEnabled = true;
 			List<OsdItem> list = new List<OsdItem>();
 			Fn(list, "Fn+Esc", "` ~", 27u);
 			Fn(list, "Fn+1", "F1", 49u);

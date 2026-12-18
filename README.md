@@ -9,10 +9,10 @@
 - **组合键 OSD 面板**：按住左 Ctrl / Win / Alt 显示对应的桌面快捷键面板；右 Ctrl 显示 Fn 面板（按 `FnPanelMs` 延时隐藏）。
 - **多键盘档案**：
   - 狼途 T75（`vid_1a2c`）：完整功能（自定义快捷键、AI 键、组合键面板、Fn 面板）。
-  - 迈从 Ace 68 V2（`vid_3837&pid_3024`）：只需保留组合键面板展示，不启用 T75 的自定义快捷键/AI 键；Fn 面板使用迈从自己的 35 条 68 键映射，布局为 `KbLayout.RowsAce68V2`。
-  - 狼蛛 WIN 60 HE PRO（`vid_1ca2&pid_1902`）：只需保留组合键面板展示，不启用 T75 的自定义快捷键/AI 键；Fn 面板使用 45 条默认映射、61 键 5 行布局 `KbLayout.RowsWin60HEPro`（含 F1–F12、媒体、灯光、方向、Home/Ins/End/PgUp/PgDn/Del 等）。
+  - 迈从 Ace 68 V2（`vid_3837&pid_3024`）：只需保留组合键面板展示，不启用全局自定义快捷键/AI 键；Fn 面板使用迈从自己的 35 条 68 键映射，布局为 `KbLayout.RowsAce68V2`。
+  - 狼蛛 WIN 60 HE PRO（`vid_1ca2&pid_1902`）：保留组合键/Fn 面板展示，不启用 AI 键与 T75 专属 Fn 合并；**启用全局自定义快捷键**（与 T75 共用 `hotkeys` 配置），可在 Aula Hub 改键页把某个键映射成 `PrintScreen`/`Pause`/`浏览器搜索`/`计算器` 等来触发。Fn 面板使用 45 条默认映射、61 键 5 行布局 `KbLayout.RowsWin60HEPro`（含 F1–F12、媒体、灯光、方向、Home/Ins/End/PgUp/PgDn/Del 等）。
   - **狼蛛三层 Fn**：在托盘菜单“Fn 层面板显示”中可切换右 Ctrl 面板显示 Fn1 / Fn2 / Fn3（层号保存为 `fnLayer`）；Aula Hub 的 Win Fn2 / Win Fn3 默认是空层（全显示 `Fn`），因此同步后只有 Fn1 有条目，层里配置了自定义功能后重新同步即可显示。托盘菜单“从 Aula Hub 同步 Fn 三层…”会读取 Aula Hub 当前改键页的 Win Fn1/Win Fn2/Win Fn3（只读，不写键盘）并保存到 `profile\aula_layers.txt`；同步时需先打开 Aula Hub 并停在“改键设置”页面。该同步通过 Windows UI Automation 读取界面文本，属于实验性功能。
-  - 其他键盘：只要在 `KbProfile.cs` 的 `KbProfiles.All` 里新增一个 `KbProfile` 即可扩展（Tokens、Rows、FullFeatures、FnItems）。
+  - 其他键盘：只要在 `KbProfile.cs` 的 `KbProfiles.All` 里新增一个 `KbProfile` 即可扩展（Tokens、Rows、FullFeatures、HotkeysEnabled、FnItems）。
   - 运行时通过 RawInput 的设备路径识别当前输入键盘；启动/轮询时也会按 HID 存在性推断。
 - **自定义快捷键**：全局热键，支持打开/关闭/开关程序、打开/开关网页、运行命令、预览提示（OSD）等动作。
 - **AI 键**：把指定按键（默认 `vk 0x91`）映射为开关 DeepSeek Harness 窗口；可在托盘里学习新键。
@@ -93,6 +93,7 @@ set T75MATE_DSH_DIR=D:\path
 - OSD 需要在该显示器所在交互桌面运行；某些远程/多桌面环境可能不可见。
 - 修改原厂驱动或固件不在本项目范围内。
 - Aula Hub 三层同步依赖 Aula Hub 窗口和其 UI Automation 文本；Aula Hub 未打开、未停在“改键设置”页，或界面版本变化时可能同步失败。当前只读取 Aula Hub 中编辑的层配置，不会把本程序中的修改写入键盘固件。
+- 狼蛛启用了全局热键后，若在 Aula Hub 中把某键映射成与现有热键相同的键值（例如默认 Fn1 的 `]` 是计算器键 `0xB7`），可能触发对应的自定义动作而不是原功能；可在 Aula Hub 中改键或在本程序设置页调整热键。
 
 ## License
 
