@@ -50,6 +50,10 @@ namespace T75Mate
 				if (dictionary.TryGetValue("title", out value) && value != null)
 				{
 					config.Title = Convert.ToString(value);
+					if (string.IsNullOrEmpty(config.Title) || config.Title == "T75")
+					{
+						config.Title = "键盘拓展";
+					}
 				}
 				if (dictionary.TryGetValue("ctrlOsd", out value))
 				{
@@ -110,6 +114,25 @@ namespace T75Mate
 					try
 					{
 						config.FnPanelMs = Convert.ToInt32(value);
+					}
+					catch
+					{
+					}
+				}
+				if (dictionary.TryGetValue("fnLayer", out value))
+				{
+					try
+					{
+						int fnLayer = Convert.ToInt32(value);
+						if (fnLayer < 1)
+						{
+							fnLayer = 1;
+						}
+						if (fnLayer > 3)
+						{
+							fnLayer = 3;
+						}
+						config.FnLayer = fnLayer;
 					}
 					catch
 					{
@@ -207,7 +230,7 @@ namespace T75Mate
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show("config.json 解析失败：" + ex.Message + "\n\n将使用默认配置。", "T75Mate");
+				MessageBox.Show("config.json 解析失败：" + ex.Message + "\n\n将使用默认配置。", "键盘拓展");
 			}
 			return config;
 		}
@@ -610,7 +633,7 @@ namespace T75Mate
 				RebuildCombo(cfg);
 				StringBuilder stringBuilder = new StringBuilder();
 				stringBuilder.AppendLine("{");
-				stringBuilder.AppendLine("  \"title\": \"" + (cfg.Title ?? "T75") + "\",");
+				stringBuilder.AppendLine("  \"title\": \"" + (cfg.Title ?? "键盘拓展") + "\",");
 				stringBuilder.AppendLine("  \"aiVk\": " + cfg.AiVk + ",");
 				stringBuilder.AppendLine("  \"requireKeyboard\": " + (cfg.RequireKeyboard ? "true" : "false") + ",");
 				stringBuilder.AppendLine("  \"autoStart\": " + (cfg.AutoStart ? "true" : "false") + ",");
@@ -658,7 +681,8 @@ namespace T75Mate
 				stringBuilder.AppendLine("  \"altOsd\": " + (cfg.EnableAltOsd ? "true" : "false") + ",");
 				stringBuilder.AppendLine("  \"holdMode\": " + (cfg.HoldMode ? "true" : "false") + ",");
 				stringBuilder.AppendLine("  \"rightCtrlFn\": " + (cfg.RightCtrlFn ? "true" : "false") + ",");
-				stringBuilder.AppendLine("  \"fnPanelMs\": " + cfg.FnPanelMs);
+				stringBuilder.AppendLine("  \"fnPanelMs\": " + cfg.FnPanelMs + ",");
+				stringBuilder.AppendLine("  \"fnLayer\": " + cfg.FnLayer);
 				stringBuilder.AppendLine("}");
 				File.WriteAllText(PathName, stringBuilder.ToString(), new UTF8Encoding(true));
 			}

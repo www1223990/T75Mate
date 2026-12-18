@@ -69,6 +69,24 @@ namespace T75Mate
 			}
 			return list;
 		}
+
+		public List<OsdItem> GetFnItems(int layer)
+		{
+			if (Id == "win60hepro")
+			{
+				List<OsdItem> list = AulaLayers.Get(Id, layer);
+				if (list != null)
+				{
+					return list;
+				}
+				if (layer == 1)
+				{
+					return NewFnItems();
+				}
+				return new List<OsdItem>();
+			}
+			return NewFnItems();
+		}
 	}
 
 	internal static class KbProfiles
@@ -77,7 +95,9 @@ namespace T75Mate
 
 		public static readonly KbProfile Ace68V2 = CreateAce68V2();
 
-		public static readonly KbProfile[] All = new KbProfile[2] { T75, Ace68V2 };
+		public static readonly KbProfile Win60HEPro = CreateWin60HEPro();
+
+		public static readonly KbProfile[] All = new KbProfile[3] { T75, Ace68V2, Win60HEPro };
 
 		private static KbProfile _current = T75;
 
@@ -156,6 +176,64 @@ namespace T75Mate
 			Fn(list, "Fn+Win", "锁定 Win", 91u);
 			Fn(list, "Fn+O", "Win 模式", 79u);
 			Fn(list, "Fn+P", "Mac 模式", 80u);
+			p.FnItems = list;
+			return p;
+		}
+
+		private static KbProfile CreateWin60HEPro()
+		{
+			KbProfile p = new KbProfile();
+			p.Id = "win60hepro";
+			p.Name = "狼蛛 WIN 60 HE PRO";
+			p.Tokens = new string[1] { "vid_1ca2&pid_1902" };
+			p.Rows = KbLayout.RowsWin60HEPro;
+			p.FullFeatures = false;
+			List<OsdItem> list = new List<OsdItem>();
+			Fn(list, "Fn+Esc", "` ~", 27u);
+			Fn(list, "Fn+1", "F1", 49u);
+			Fn(list, "Fn+2", "F2", 50u);
+			Fn(list, "Fn+3", "F3", 51u);
+			Fn(list, "Fn+4", "F4", 52u);
+			Fn(list, "Fn+5", "F5", 53u);
+			Fn(list, "Fn+6", "F6", 54u);
+			Fn(list, "Fn+7", "F7", 55u);
+			Fn(list, "Fn+8", "F8", 56u);
+			Fn(list, "Fn+9", "F9", 57u);
+			Fn(list, "Fn+0", "F10", 48u);
+			Fn(list, "Fn+-", "F11", 189u);
+			Fn(list, "Fn+=", "F12", 187u);
+			Fn(list, "Fn+Backspace", "主灯开关", 8u);
+			Fn(list, "Fn+Tab", "灯效模式+", 9u);
+			Fn(list, "Fn+Q", "Media", 81u);
+			Fn(list, "Fn+W", "↑", 87u);
+			Fn(list, "Fn+E", "声音-", 69u);
+			Fn(list, "Fn+R", "声音+", 82u);
+			Fn(list, "Fn+T", "静音", 84u);
+			Fn(list, "Fn+Y", "上一首", 89u);
+			Fn(list, "Fn+U", "下一首", 85u);
+			Fn(list, "Fn+I", "播放", 73u);
+			Fn(list, "Fn+O", "Email", 79u);
+			Fn(list, "Fn+P", "www", 80u);
+			Fn(list, "Fn+[", "File", 219u);
+			Fn(list, "Fn+]", "Calc", 221u);
+			Fn(list, "Fn+\\", "灯光方向", 220u);
+			Fn(list, "Fn+A", "←", 65u);
+			Fn(list, "Fn+S", "↓", 83u);
+			Fn(list, "Fn+D", "→", 68u);
+			Fn(list, "Fn+F", "主灯亮度+", 70u);
+			Fn(list, "Fn+J", "主灯亮度-", 74u);
+			Fn(list, "Fn+;", "Home", 186u);
+			Fn(list, "Fn+'", "Ins", 222u);
+			Fn(list, "Fn+Z", "Win", 90u);
+			Fn(list, "Fn+X", "Mac", 88u);
+			Fn(list, "Fn+M", "End", 77u);
+			Fn(list, "Fn+,", "PgUp", 188u);
+			Fn(list, "Fn+.", "PgDn", 190u);
+			Fn(list, "Fn+/", "Del", 191u);
+			Fn(list, "Fn+Win", "LockWin", 91u);
+			Fn(list, "Fn+Alt", "主灯速度+", 18u);
+			Fn(list, "Fn+Space", "恢复", 32u);
+			Fn(list, "Fn+右Alt", "主灯速度-", 165u);
 			p.FnItems = list;
 			return p;
 		}

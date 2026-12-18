@@ -52,9 +52,11 @@ namespace T75Mate
 
 		public int FnPanelMs = 3000;
 
+		public int FnLayer = 1;
+
 		public int OsdHoldMs = 2600;
 
-		public string Title = "T75";
+		public string Title = "键盘拓展";
 
 		public int AiVk = 0;
 

@@ -56,7 +56,7 @@ namespace T75Mate
 			}
 			catch (Exception ex)
 			{
-				TrayContext.Balloon("T75Mate", "执行失败：" + ex.Message);
+				TrayContext.Balloon("键盘拓展", "执行失败：" + ex.Message);
 			}
 		}
 

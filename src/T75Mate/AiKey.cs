@@ -57,7 +57,7 @@ namespace T75Mate
 					if (!File.Exists(ExePath))
 					{
 						TrayContext.Log("aikey: exe missing " + ExePath);
-						TrayContext.Balloon("T75Mate", "AI 键：找不到 " + ExePath);
+						TrayContext.Balloon("键盘拓展", "AI 键：找不到 " + ExePath);
 						return;
 					}
 					ProcessStartInfo processStartInfo = new ProcessStartInfo(ExePath);

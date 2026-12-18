@@ -75,7 +75,7 @@ namespace T75Mate
 			_hook = SetWindowsHookEx(13, _proc, GetModuleHandle(null), 0u);
 			if (_hook == IntPtr.Zero)
 			{
-				TrayContext.Balloon("T75Mate", "键盘钩子安装失败，Ctrl 提示不可用。");
+				TrayContext.Balloon("键盘拓展", "键盘钩子安装失败，Ctrl 提示不可用。");
 			}
 		}
 

@@ -2,3 +2,5 @@ build/profile/
 src_latest_cs14/
 *.log
 *.bak-*
+node_modules/
+node_modules.orig/

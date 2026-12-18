@@ -1,5 +1,5 @@
 {
-  "title": "T75",
+  "title": "键盘拓展",
   "aiVk": 145,
   "requireKeyboard": false,
   "autoStart": false,
@@ -235,5 +235,6 @@
   "altOsd": true,
   "holdMode": true,
   "rightCtrlFn": true,
-  "fnPanelMs": 3000
+  "fnPanelMs": 3000,
+  "fnLayer": 1
 }

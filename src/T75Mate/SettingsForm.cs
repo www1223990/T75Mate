@@ -47,7 +47,7 @@ namespace T75Mate
 
 		public SettingsForm()
 		{
-			Text = "T75Mate 按键映射";
+			Text = "键盘拓展 按键映射";
 			StartPosition = FormStartPosition.CenterScreen;
 			ClientSize = new Size(940, 596);
 			MinimumSize = new Size(820, 560);
@@ -64,6 +64,7 @@ namespace T75Mate
 			label2.SetBounds(18, 42, 900, 20);
 			Controls.Add(label2);
 			_kb = new KbPanel();
+			_kb.Rows = KbProfiles.Current.Rows ?? KbLayout.Rows;
 			_kb.SetBounds(18, 68, 904, 252);
 			KbPanel kb = _kb;
 			EventHandler value = (object param0, EventArgs param1) =>
@@ -216,6 +217,10 @@ namespace T75Mate
 				return;
 			}
 			_hotkeys = new List<HotkeySpec>(_cfg.Hotkeys);
+			if (_kb != null)
+			{
+				_kb.Rows = KbProfiles.Current.Rows ?? KbLayout.Rows;
+			}
 			if (_hold != null)
 			{
 				_hold.Checked = _cfg.HoldMode;
@@ -589,11 +594,11 @@ namespace T75Mate
 				}
 				ConfigLoader.Save(_cfg);
 				TrayContext.ReloadNow();
-				MessageBox.Show(this, "已保存并生效。", "T75Mate", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				MessageBox.Show(this, "已保存并生效。", "键盘拓展", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show(this, "保存失败：" + ex.Message, "T75Mate", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				MessageBox.Show(this, "保存失败：" + ex.Message, "键盘拓展", MessageBoxButtons.OK, MessageBoxIcon.Hand);
 			}
 		}
 	}

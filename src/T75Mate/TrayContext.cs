@@ -85,7 +85,7 @@ namespace T75Mate
 			{
 				try
 				{
-					return _config != null && _config.RequireKeyboard && !KbDetect.Present();
+					return _config != null && _config.RequireKeyboard && !KbProfiles.Current.IsPresent();
 				}
 				catch
 				{
@@ -261,7 +261,7 @@ namespace T75Mate
 			Log("ai key learned vk=0x" + vk.ToString("X2"));
 			try
 			{
-				Balloon("T75Mate", "AI 键已设为 VK 0x" + vk.ToString("X2"));
+				Balloon("键盘拓展", "AI 键已设为 VK 0x" + vk.ToString("X2"));
 			}
 			catch
 			{
@@ -342,7 +342,7 @@ namespace T75Mate
 			_osd = new OsdForm(_config.Title);
 			_icon = new NotifyIcon();
 			_icon.Icon = MakeIcon();
-			_icon.Text = "T75Mate";
+			_icon.Text = "键盘拓展";
 			_icon.Visible = true;
 			System.Windows.Forms.Timer iconFix = new System.Windows.Forms.Timer();
 			iconFix.Interval = 3000;
@@ -405,6 +405,78 @@ namespace T75Mate
 			{
 				ShowOsdOf("fn");
 			});
+			ToolStripMenuItem miFnLayer = new ToolStripMenuItem("Fn 层面板显示");
+			ToolStripMenuItem[] fnMenus = new ToolStripMenuItem[4];
+			for (int fnIndex = 1; fnIndex <= 3; fnIndex++)
+			{
+				int fnLayerValue = fnIndex;
+				ToolStripMenuItem fnMenu = new ToolStripMenuItem("显示 Fn" + fnIndex);
+				fnMenu.Checked = _config != null && _config.FnLayer == fnLayerValue;
+				fnMenu.Click += (object param0, EventArgs param1) =>
+				{
+					if (_config != null)
+					{
+						_config.FnLayer = fnLayerValue;
+						ConfigLoader.Save(_config);
+					}
+					for (int k = 1; k <= 3; k++)
+					{
+						if (fnMenus[k] != null)
+						{
+							fnMenus[k].Checked = (k == fnLayerValue);
+						}
+					}
+					Balloon("键盘拓展", "Fn 面板将显示 Fn" + fnLayerValue);
+				};
+				fnMenus[fnIndex] = fnMenu;
+				miFnLayer.DropDownItems.Add(fnMenu);
+			}
+			contextMenuStrip.Items.Add(miFnLayer);
+			contextMenuStrip.Opening += (object param0, CancelEventArgs param1) =>
+			{
+				for (int k = 1; k <= 3; k++)
+				{
+					if (fnMenus[k] != null)
+					{
+						fnMenus[k].Checked = (_config != null && _config.FnLayer == k);
+					}
+				}
+			};
+			contextMenuStrip.Items.Add("从 Aula Hub 同步 Fn 三层…", null, (object param0, EventArgs param1) =>
+			{
+				try
+				{
+					List<OsdItem>[] list = AulaSync.SyncWin60(KbProfiles.Win60HEPro.Rows);
+					int num = 0;
+					int num2 = 0;
+					int num3 = 0;
+					for (int l = 1; l <= 3; l++)
+					{
+						if (list[l] == null)
+						{
+							list[l] = new List<OsdItem>();
+						}
+						AulaLayers.SaveLayer("win60hepro", l, list[l]);
+						if (l == 1)
+						{
+							num = list[l].Count;
+						}
+						else if (l == 2)
+						{
+							num2 = list[l].Count;
+						}
+						else
+						{
+							num3 = list[l].Count;
+						}
+					}
+					MessageBox.Show("已同步：Fn1 " + num + " 个，Fn2 " + num2 + " 个，Fn3 " + num3 + " 个。\n提示：可在本菜单“Fn 层面板显示”里切换右 Ctrl 面板显示的层。", "键盘拓展");
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show("同步失败：" + ex.Message + "\n请确认 Aula Hub 已打开并停在“改键设置”页面。", "键盘拓展");
+				}
+			});
 			contextMenuStrip.Items.Add("快捷键总览…", null, (object param0, EventArgs param1) =>
 			{
 				ShowPanels();
@@ -417,7 +489,7 @@ namespace T75Mate
 				bool flag = !miAuto.Checked;
 				if (!SetAutoStart(flag))
 				{
-					Balloon("T75Mate", "切换失败，请以管理员运行安装脚本后再试");
+					Balloon("键盘拓展", "切换失败，请以管理员运行安装脚本后再试");
 				}
 				else
 				{
@@ -427,11 +499,11 @@ namespace T75Mate
 						_config.AutoStart = flag;
 						ConfigLoader.Save(_config);
 					}
-					Balloon("T75Mate", flag ? "已开启开机自启动" : "已关闭开机自启动");
+					Balloon("键盘拓展", flag ? "已开启开机自启动" : "已关闭开机自启动");
 				}
 			};
 			contextMenuStrip.Items.Add(miAuto);
-			ToolStripMenuItem miGat = new ToolStripMenuItem("仅在检测到 T75 键盘时生效");
+			ToolStripMenuItem miGat = new ToolStripMenuItem("仅在检测到当前键盘时生效");
 			miGat.CheckOnClick = false;
 			miGat.Checked = _config != null && _config.RequireKeyboard;
 			miGat.Click += (object param0, EventArgs param1) =>
@@ -443,14 +515,15 @@ namespace T75Mate
 					_config.RequireKeyboard = flag;
 					ConfigLoader.Save(_config);
 				}
-				string text = ((!flag) ? "已关闭键盘检测" : (KbDetect.Present() ? "已开启：当前检测到 T75" : "已开启：当前未检测到 T75，热键暂停"));
-				Balloon("T75Mate", text);
+				string name = KbProfiles.Current.Name;
+				string text = ((!flag) ? "已关闭键盘检测" : (KbProfiles.Current.IsPresent() ? ("已开启：当前检测到 " + name) : ("已开启：当前未检测到 " + name + "，热键暂停")));
+				Balloon("键盘拓展", text);
 			};
 			contextMenuStrip.Items.Add(miGat);
 			contextMenuStrip.Items.Add("学习 AI 键（按下你要用的那个键）", null, (object param0, EventArgs param1) =>
 			{
 				LearnAi = true;
-				Balloon("T75Mate", "请现在按一下 AI 键");
+				Balloon("键盘拓展", "请现在按一下 AI 键");
 			});
 			contextMenuStrip.Items.Add(new ToolStripSeparator());
 			ToolStripMenuItem aiItem = new ToolStripMenuItem("AI 键开关 DeepSeek Harness");
@@ -460,7 +533,7 @@ namespace T75Mate
 				AiKey.Enabled = !AiKey.Enabled;
 				aiItem.Checked = AiKey.Enabled;
 				Log("aikey enabled=" + AiKey.Enabled);
-				Balloon("T75Mate", AiKey.Enabled ? "AI 键：已开启开关 DSH" : "AI 键：已关闭");
+				Balloon("键盘拓展", AiKey.Enabled ? "AI 键：已开启开关 DSH" : "AI 键：已关闭");
 			};
 			contextMenuStrip.Items.Add(aiItem);
 			contextMenuStrip.Items.Add(new ToolStripSeparator());
@@ -631,7 +704,7 @@ namespace T75Mate
 			if (_config.DebugWindow)
 			{
 				Form form = new Form();
-				form.Text = "T75Mate 测试窗口";
+				form.Text = "键盘拓展 测试窗口";
 				form.StartPosition = FormStartPosition.CenterScreen;
 				form.Size = new Size(360, 160);
 				form.TopMost = true;
@@ -660,7 +733,7 @@ namespace T75Mate
 				};
 				t.Start();
 			}
-			Balloon("T75Mate 已启动", "热键 " + _config.Hotkeys.Count + " 个；按住 Ctrl 显示快捷键提示。");
+			Balloon("键盘拓展 已启动", "热键 " + _config.Hotkeys.Count + " 个；按住 Ctrl 显示快捷键提示。");
 			Application.Run(_window);
 		}
 
@@ -1081,7 +1154,7 @@ namespace T75Mate
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show("???????" + ex.Message, "T75Mate");
+					MessageBox.Show("打开快捷键总览失败：" + ex.Message, "键盘拓展");
 			}
 		}
 
@@ -1298,8 +1371,17 @@ namespace T75Mate
 				}
 				else
 				{
-					list = KbProfiles.Current.NewFnItems();
-					header = KbProfiles.Current.Name + " Fn 面板（右 Ctrl）";
+					int fnLayer = _config.FnLayer;
+					if (fnLayer < 1)
+					{
+						fnLayer = 1;
+					}
+					if (fnLayer > 3)
+					{
+						fnLayer = 3;
+					}
+					list = KbProfiles.Current.GetFnItems(fnLayer);
+					header = KbProfiles.Current.Name + " Fn" + fnLayer + " 面板（右 Ctrl）";
 				}
 				num = 0;
 				_fnHideAt = Environment.TickCount + ((_config.FnPanelMs > 0) ? _config.FnPanelMs : 3000);
@@ -1446,7 +1528,7 @@ namespace T75Mate
 		private static void RecreateOsd()
 		{
 			HideOsd();
-			_osd = new OsdForm((_config != null) ? _config.Title : "T75");
+			_osd = new OsdForm((_config != null) ? _config.Title : "键盘拓展");
 		}
 
 		private static void HideOsd()
@@ -1502,7 +1584,7 @@ namespace T75Mate
 			catch (Exception ex)
 			{
 				Log("settings error " + ex);
-				MessageBox.Show("打开设置失败：" + ex.Message, "T75Mate");
+				MessageBox.Show("打开设置失败：" + ex.Message, "键盘拓展");
 			}
 		}
 
@@ -1530,7 +1612,7 @@ namespace T75Mate
 					_runner.Run(hk);
 				}
 			});
-			Balloon("T75Mate", "配置已重新加载。");
+			Balloon("键盘拓展", "配置已重新加载。");
 		}
 
 		private static void Exit()

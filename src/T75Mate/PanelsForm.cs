@@ -49,7 +49,7 @@ namespace T75Mate
 
 		public PanelsForm()
 		{
-			Text = "T75Mate 快捷键总览";
+			Text = "键盘拓展 快捷键总览";
 			ClientSize = new Size(1004, 690);
 			StartPosition = FormStartPosition.CenterScreen;
 			BackColor = Color.FromArgb(30, 32, 38);
@@ -95,7 +95,7 @@ namespace T75Mate
 				Reload();
 			};
 			KbProfile prof = KbProfiles.Current;
-			Text = "T75Mate 快捷键总览 - " + prof.Name;
+			Text = "键盘拓展 快捷键总览 - " + prof.Name;
 		}
 
 		private void Reload()

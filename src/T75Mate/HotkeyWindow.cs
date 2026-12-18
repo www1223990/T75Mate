@@ -63,7 +63,7 @@ namespace T75Mate
 					_map[num] = hotkey;
 					continue;
 				}
-				TrayContext.Balloon("T75Mate", "热键注册失败：" + ConfigLoader.ModsToString(hotkey.Modifiers) + "+" + (char)hotkey.VirtualKey + "（可能被其他程序占用）");
+				TrayContext.Balloon("键盘拓展", "热键注册失败：" + ConfigLoader.ModsToString(hotkey.Modifiers) + "+" + (char)hotkey.VirtualKey + "（可能被其他程序占用）");
 			}
 		}
 

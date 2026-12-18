@@ -13,6 +13,76 @@ namespace T75Mate
 
 		public static readonly List<KeyDef[]> RowsAce68V2 = BuildAce68V2();
 
+		public static readonly List<KeyDef[]> RowsWin60HEPro = BuildWin60HEPro();
+
+		private static List<KeyDef[]> BuildWin60HEPro()
+		{
+			List<KeyDef[]> list = new List<KeyDef[]>();
+			List<KeyDef> row1 = new List<KeyDef>();
+			row1.Add(new KeyDef("Esc", 27u, 1f));
+			string[] n1 = new string[12]
+			{
+				"1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
+				"-", "="
+			};
+			uint[] v1 = new uint[12]
+			{
+				49u, 50u, 51u, 52u, 53u, 54u, 55u, 56u, 57u, 48u,
+				189u, 187u
+			};
+			for (int i = 0; i < n1.Length; i++)
+			{
+				row1.Add(new KeyDef(n1[i], v1[i], 1f));
+			}
+			row1.Add(new KeyDef("Back", 8u, 2f));
+			list.Add(row1.ToArray());
+			List<KeyDef> row2 = new List<KeyDef>();
+			row2.Add(new KeyDef("Tab", 9u, 1.5f));
+			string[] n2 = new string[10] { "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P" };
+			foreach (string s in n2)
+			{
+				row2.Add(new KeyDef(s, (uint)s[0], 1f));
+			}
+			row2.Add(new KeyDef("[", 219u, 1f));
+			row2.Add(new KeyDef("]", 221u, 1f));
+			row2.Add(new KeyDef("\\", 220u, 1.5f));
+			list.Add(row2.ToArray());
+			List<KeyDef> row3 = new List<KeyDef>();
+			row3.Add(new KeyDef("Caps", 20u, 1.75f));
+			string[] n3 = new string[9] { "A", "S", "D", "F", "G", "H", "J", "K", "L" };
+			foreach (string s in n3)
+			{
+				row3.Add(new KeyDef(s, (uint)s[0], 1f));
+			}
+			row3.Add(new KeyDef(";", 186u, 1f));
+			row3.Add(new KeyDef("'", 222u, 1f));
+			row3.Add(new KeyDef("Enter", 13u, 2.25f));
+			list.Add(row3.ToArray());
+			List<KeyDef> row4 = new List<KeyDef>();
+			row4.Add(new KeyDef("Shift", 16u, 2.25f));
+			string[] n4 = new string[7] { "Z", "X", "C", "V", "B", "N", "M" };
+			foreach (string s in n4)
+			{
+				row4.Add(new KeyDef(s, (uint)s[0], 1f));
+			}
+			row4.Add(new KeyDef(",", 188u, 1f));
+			row4.Add(new KeyDef(".", 190u, 1f));
+			row4.Add(new KeyDef("/", 191u, 1f));
+			row4.Add(new KeyDef("Shift", 16u, 2.75f));
+			list.Add(row4.ToArray());
+			List<KeyDef> row5 = new List<KeyDef>();
+			row5.Add(new KeyDef("Ctrl", 17u, 1.25f));
+			row5.Add(new KeyDef("Win", 91u, 1.25f));
+			row5.Add(new KeyDef("Alt", 18u, 1.25f));
+			row5.Add(new KeyDef("Space", 32u, 6.25f));
+			row5.Add(new KeyDef("Alt", 165u, 1.25f));
+			row5.Add(new KeyDef("App", 93u, 1.25f));
+			row5.Add(new KeyDef("Ctrl", 163u, 1.25f));
+			row5.Add(new KeyDef("Fn", 0u, 1.25f));
+			list.Add(row5.ToArray());
+			return list;
+		}
+
 		private static List<KeyDef[]> BuildAce68V2()
 		{
 			List<KeyDef[]> list = new List<KeyDef[]>();
@@ -197,7 +267,7 @@ namespace T75Mate
 				rows = Rows;
 			}
 			float num = Math.Max(3f, (float)b.Width / 220f);
-			float num2 = (float)b.Width / 16f;
+			float num2 = (float)b.Width / Units(rows);
 			float num3 = ((float)b.Height - num * (float)(rows.Count - 1)) / (float)rows.Count;
 			if (num3 <= 3f)
 			{
@@ -306,7 +376,7 @@ namespace T75Mate
 				rows = Rows;
 			}
 			float num = Math.Max(3f, (float)b.Width / 220f);
-			float num2 = (float)b.Width / 16f;
+			float num2 = (float)b.Width / Units(rows);
 			float num3 = ((float)b.Height - num * (float)(rows.Count - 1)) / (float)rows.Count;
 			for (int i = 0; i < rows.Count; i++)
 			{
@@ -330,6 +400,31 @@ namespace T75Mate
 		public static string LabelOf(uint vk)
 		{
 			return LabelOf(vk, Rows);
+		}
+
+		public static float Units(List<KeyDef[]> rows)
+		{
+			float max = 0f;
+			if (rows != null)
+			{
+				for (int i = 0; i < rows.Count; i++)
+				{
+					KeyDef[] row = rows[i];
+					float sum = 0f;
+					if (row != null)
+					{
+						for (int j = 0; j < row.Length; j++)
+						{
+							sum += row[j].W;
+						}
+					}
+					if (sum > max)
+					{
+						max = sum;
+					}
+				}
+			}
+			return (max > 0f) ? max : TotalUnits;
 		}
 
 		public static string LabelOf(uint vk, List<KeyDef[]> rows)
